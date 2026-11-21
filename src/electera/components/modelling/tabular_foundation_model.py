@@ -13,7 +13,7 @@ from tabicl import TabICLRegressor
 class FoundationTabularModel:
     def __init__(
         self,
-        n_estimators: int = 2,
+        n_estimators: int = 8,
         batch_size: int = 4,
         random_state: int = 42,
     ):
