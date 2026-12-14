@@ -151,6 +151,7 @@ class TrainModelsConfig(BaseModel):
             "boosting",
             "meta_boosting",
             "meta_boosting_multiple",
+            "foundation_model",
         ]
     ] = Field(
         default=["trivial_1", "trivial_2", "linear_reg"], description="Models to train"

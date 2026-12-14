@@ -91,9 +91,9 @@ class MetaBooster:
         objective_metric=mean_squared_error,
         weighting="equiproportional",
         features=None,
-        n_splits_outer=2,
-        n_splits_inner=2,
-        n_trials=2,
+        n_splits_outer=3,
+        n_splits_inner=3,
+        n_trials=3,
         poll_adj=False,
         use_gpu=False,
     ):

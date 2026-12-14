@@ -32,11 +32,12 @@ class ElectionPredictor:
         X_result = X[["codecommune"]].astype(str).copy(deep=True)
         X_result["inscrits"] = X["inscrits"]
 
-        def prediction_fn(model, X, predict_delta, infer_multiple):
+        def prediction_fn(model, data, features, predict_delta, infer_multiple):
+            X = data[features]
             preds = model.infer_multiple(X) if infer_multiple else model.infer(X)
             if predict_delta:
-                return preds + X[f"previouspvote{trend}"].fillna(
-                    X[f"previouspvote{trend}"].mean()
+                return preds + data[f"previouspvote{trend}"].fillna(
+                    data[f"previouspvote{trend}"].mean()
                 )
             else:
                 return preds
@@ -46,10 +47,11 @@ class ElectionPredictor:
 
         for trend in self.trends:
             x = prediction_fn(
-                self.models[trend],
-                X[self.features[trend]],
-                predict_delta,
-                infer_multiple,
+                model=self.models[trend],
+                data=X,
+                features=self.features[trend],
+                predict_delta=predict_delta,
+                infer_multiple=infer_multiple,
             )
             if self.is_logit:
                 X_result["pvote" + trend] = reverse_logit(x)
