@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: electera-api
-          image: arthurmanceau/electera-api:9d45b76238371f3ff00fef176f84681820050bdd
+          image: arthurmanceau/electera-api:076736e267a6c22dcf01c1de4264590b885e7924
 
           ports:
             - containerPort: 8000
