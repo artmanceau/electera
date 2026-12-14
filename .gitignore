@@ -9,6 +9,8 @@ electera.egg-info/
 .ruff_cache
 
 # Data folder
+notebooks/model/feature_importance_outputs/
+notebooks/model/shap_violin_plots/
 notebooks/model/figures/
 notebooks/model/results_ts/
 notebooks/model/shap_scatter_plots/
