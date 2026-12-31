@@ -199,7 +199,9 @@ class AppData:
 
         except Exception as e:
             logger.warning(f"Failed to load {asset} from API: {e}. Falling back to S3.")
-            data = self._load_explain_s3(asset, trends, year, election_type, columns, filters)
+            data = self._load_explain_s3(
+                asset, trends, year, election_type, columns, filters
+            )
             logger.info(f"{asset} loaded with success from S3!")
             return data
 
