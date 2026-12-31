@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: streamlit
-          image: arthurmanceau/electera-app:076736e267a6c22dcf01c1de4264590b885e7924
+          image: arthurmanceau/electera-app:cd7b3b35e3c1d3fa9407e58d3bf533e6e58f7301
           ports:
             - containerPort: 8501
           env:
